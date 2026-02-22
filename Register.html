@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  include 'db_connect.php';
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('images/maintain.jpeg');
+      background-size: cover;            /* make image cover entire navbar */
+      background-position: center; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    .register-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      width: 380px;
+      text-align: center;
+    }
+
+    .register-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .register-container input,
+    .register-container select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .register-container button {
+      width: 100%;
+      padding: 10px;
+      background: #0e43f3ff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .register-container button:hover {
+      background: #2a8821ff;
+    }
+
+    .login-link {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    #message {
+      margin-top: 15px;
+      color: red;
+      font-size: 14px;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="register-container">
+    <h2>Register</h2>
+    <form id="registerForm" method="POST" action="register.php"autocomplete="off">
+      <input type="text" id="userName" name="userName" placeholder="User Name"autocomplete="off"required />
+      
+      <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete=off required/>
+      <input type="password" id="password" name="password" placeholder="Password"autocomplete="new-password" required>
+      
+      <input type="text" id="carModel" name="carModel" placeholder="Car Type/Model" required />  
+      <input type="number" id="year" name="year" placeholder="Year of Manufacture" required />
+      <input type="number" id="idNumber" name="idNumber" placeholder="ID Number" required />
+      <label for="phonenumber">Phone Number:</label>
+<div style="display:flex; align-items:center;">
+  <span style="padding:8px; background:#f4f4f4; border:1px solid #ccc; border-radius:4px 0 0 4px;">🇰🇪 +254</span>
+  <input type="tel" id="phonenumber" name="phonenumber" placeholder="7XXXXXXXX" 
+         style="flex:1; border:1px solid #ccc; border-left:none; padding:8px; border-radius:0 4px 4px 0;" required>
+</div>
+
+      <label for="subscription">Choose Subscription:</label>
+      <select id="subscription" name="subscription" required>
+        <option value="free">Free</option>
+        <option value="paid">Paid <a href="mpesastk.php"></a></option>
+        
+        <!-- when someone clicks paid redirect to mpesa stk push-->
+        
+      </select>
+      <script>
+  const subscription = document.getElementById("subscription");
+
+  subscription.addEventListener("change", () => {
+    if (subscription.value === "paid") {
+      // Redirect to payment page
+      window.location.href = "mpesastk.php";
+      header("Location: login.html?msg=Registration successful, please log in");
+exit();
+    }
+  });
+</script>
+
+
+      <button type="submit">Save & Preview</button>
+      <!--After save and preview output information saved and show button to redirect to login page-->
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="login.php">Login here</a>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script type="module">
+    document.getElementById("registerForm")!.addEventListener("submit", (e) => {
+      const password = (document.getElementById("password") as HTMLInputElement).value;
+      const year = parseInt((document.getElementById("year") as HTMLInputElement).value);
+
+      // Password validation: at least 6 chars, must contain numbers + special chars
+      const passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{6,}$/;
+      if (!passwordRegex.test(password)) {
+        e.preventDefault();
+        document.getElementById("message")!.textContent = 
+          "Password must be at least 6 characters with numbers and special characters.";
+      }
+
+      // Year validation: must be realistic
+      if (year < 1980 || year > new Date().getFullYear()) {
+        e.preventDefault();
+        document.getElementById("message")!.textContent = 
+          "Please enter a valid year of manufacture.";
+      }
+    });
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+</body>
+</html>
